@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://telegram.org; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="description" content="أدوات تعلّم الألمانية من Germanology: حروف الجر Dativ وAkkusativ وWechsel وGenitiv بأمثلة عربية.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>أدوات Germanology</title>
+<style>
+  :root{
+    --bg:var(--tg-theme-bg-color,#f4f6f9); --surface:var(--tg-theme-secondary-bg-color,#ffffff); --ink:var(--tg-theme-text-color,#14202e); --muted:var(--tg-theme-hint-color,#5b6b7c);
+    --line:#dde4ec; --chip:#ffffff;
+    --dativ:#1565c0; --akk:#c62828; --wechsel:#6a1b9a; --genitiv:#00707d;
+    --dativ-bg:#e3eefb; --akk-bg:#fbe7e7; --wechsel-bg:#f1e5f7; --genitiv-bg:#e0f2f3;
+    --head-bg:#101828; --head-ink:#ffffff; --head-accent:#ffcc00;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:var(--tg-theme-bg-color,#0d131b); --surface:var(--tg-theme-secondary-bg-color,#17212e); --ink:var(--tg-theme-text-color,#eef3f8); --muted:var(--tg-theme-hint-color,#a3b2c2);
+      --line:#2a3949; --chip:#17212e;
+      --dativ:#5ea3e8; --akk:#ef7d7d; --wechsel:#c48fe0; --genitiv:#4fc3cc;
+      --dativ-bg:#16304d; --akk-bg:#47201f; --wechsel-bg:#33194a; --genitiv-bg:#10383d;
+      --head-bg:#0a0f16; --head-ink:#ffffff; --head-accent:#ffcc00;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  main{max-width:1060px;margin:0 auto;padding:14px 14px 34px}
+  .head{background:var(--head-bg);color:var(--head-ink);border-radius:16px;padding:18px 16px;text-align:center}
+  .head h1{margin:0;font-size:25px;line-height:1.35}
+  .head p{margin:5px 0 0;color:var(--head-accent);font-size:16px;font-weight:700}
+  .head .sub{color:#c7d2df;font-weight:400;font-size:14.5px}
+  .search{
+    width:100%;margin:14px 0 10px;padding:14px 16px;font-size:18px;font-family:inherit;
+    border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);
+    min-height:54px;-webkit-appearance:none;appearance:none;
+  }
+  .search:focus{outline:3px solid var(--dativ);outline-offset:1px;border-color:transparent}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:2px solid var(--line);background:var(--chip);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-size:16px;font-family:inherit;font-weight:700;
+    cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip .n{font-size:13px;font-weight:700;background:var(--bg);border-radius:999px;padding:0 8px;line-height:1.7}
+  .chip .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .chip.on{background:var(--head-bg);color:var(--head-accent);border-color:var(--head-bg)}
+  .chip.on .n{background:rgba(255,255,255,.16);color:#fff}
+  .count{color:var(--muted);font-size:15px;margin:11px 2px 10px}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}}
+  .card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px 10px;border-top:6px solid #999}
+  .card.Dativ{border-top-color:var(--dativ)} .card.Akkusativ{border-top-color:var(--akk)}
+  .card.Wechsel{border-top-color:var(--wechsel)} .card.Genitiv{border-top-color:var(--genitiv)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;direction:ltr}
+  .prep{font-size:29px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+  .badge{border-radius:999px;padding:3px 13px;font-size:13.5px;font-weight:800;white-space:nowrap}
+  .Dativ .badge{background:var(--dativ-bg);color:var(--dativ)}
+  .Akkusativ .badge{background:var(--akk-bg);color:var(--akk)}
+  .Wechsel .badge{background:var(--wechsel-bg);color:var(--wechsel)}
+  .Genitiv .badge{background:var(--genitiv-bg);color:var(--genitiv)}
+  .mean{font-size:18px;font-weight:700;margin:5px 0 8px}
+  .ex{border-top:1px dashed var(--line);padding:9px 0 7px}
+  .lab{direction:ltr;text-align:left;font-size:13.5px;font-weight:800;color:var(--wechsel);margin-bottom:2px}
+  .de{direction:ltr;text-align:left;font-size:16.5px}
+  .ar{font-size:15.5px;color:var(--muted)}
+  .none{text-align:center;color:var(--muted);padding:34px 10px;font-size:17px}
+  section.ref{margin-top:26px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:17px 16px}
+  section.ref h2{margin:0 0 10px;font-size:20px}
+  .rule{display:grid;gap:10px}
+  @media (min-width:640px){.rule{grid-template-columns:1fr 1fr}}
+  .rule .box{border-radius:12px;padding:13px 15px;font-size:16.5px}
+  .rule .wo{background:var(--dativ-bg)}
+  .rule .wohin{background:var(--akk-bg)}
+  .rule .q{direction:ltr;text-align:left;font-size:19px;font-weight:800}
+  .rule .wo .q{color:var(--dativ)} .rule .wohin .q{color:var(--akk)}
+  table{width:100%;border-collapse:collapse;font-size:16.5px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+  thead th{font-size:15px}
+  th.dativ{color:var(--dativ)} th.akk{color:var(--akk)}
+  td.de-cell{direction:ltr;font-weight:700}
+  td .arrow{color:var(--muted);font-weight:400}
+  tbody tr:last-child td{border-bottom:none}
+  .note{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+  .note bdi{font-weight:700;color:var(--ink)}
+
+  .tool-list{display:grid;gap:12px;margin-top:14px}
+  .tool{display:flex;align-items:center;gap:14px;width:100%;text-align:right;font-family:inherit;
+    background:var(--surface);border:1.5px solid var(--line);border-radius:16px;
+    padding:16px;cursor:pointer;color:var(--ink);min-height:76px}
+  .tool .ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+    justify-content:center;font-size:20px;font-weight:800;direction:ltr}
+  .tool .tx{flex:1;min-width:0}
+  .tool .tt{font-size:19px;font-weight:800;line-height:1.35}
+  .tool .ts{font-size:14.5px;color:var(--muted);line-height:1.45}
+  .tool .go{flex:none;font-size:22px;color:var(--muted)}
+  .tool.soon{opacity:.55;cursor:default}
+  .pill{flex:none;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;
+    background:var(--genitiv-bg);color:var(--genitiv)}
+  .pill.soon{background:var(--bg);color:var(--muted)}
+  .back{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);
+    background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;
+    font-size:16px;font-family:inherit;font-weight:700;cursor:pointer;min-height:44px;margin-bottom:12px}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <section id="view-home">
+    <div class="head">
+      <h1>أدوات الألمانية</h1>
+      <p dir="ltr">Germanology Tools</p>
+      <p class="sub" id="hello">أدوات بسيطة وسريعة لتعلّم الألمانية، بالعربية.</p>
+    </div>
+    <div class="tool-list">
+      <button type="button" class="tool" id="open-praepositionen">
+        <span class="ic" style="background:var(--dativ-bg);color:var(--dativ)">mit</span>
+        <span class="tx">
+          <span class="tt">حروف الجر</span><br>
+          <span class="ts"><bdi dir="ltr">Dativ · Akkusativ · Wechsel · Genitiv</bdi> — 33 حرف جر بمعناها ومثال عليها</span>
+        </span>
+        <span class="pill">الآن</span>
+      </button>
+      <div class="tool soon" aria-disabled="true">
+        <span class="ic" style="background:var(--akk-bg);color:var(--akk)">ich</span>
+        <span class="tx">
+          <span class="tt">تصريف الأفعال</span><br>
+          <span class="ts">100 فعل ألماني بتصريفه وترجمته</span>
+        </span>
+        <span class="pill soon">قريبًا</span>
+      </div>
+      <div class="tool soon" aria-disabled="true">
+        <span class="ic" style="background:var(--wechsel-bg);color:var(--wechsel)">der</span>
+        <span class="tx">
+          <span class="tt">لعبة <bdi dir="ltr">DerDieDas</bdi></span><br>
+          <span class="ts">خمّن أداة الاسم وتعلّمها باللعب</span>
+        </span>
+        <span class="pill soon">قريبًا</span>
+      </div>
+      <div class="tool soon" aria-disabled="true">
+        <span class="ic" style="background:var(--genitiv-bg);color:var(--genitiv)">?</span>
+        <span class="tx">
+          <span class="tt">كويز يومي</span><br>
+          <span class="ts">سؤال قصير وتصحيح فوري</span>
+        </span>
+        <span class="pill soon">قريبًا</span>
+      </div>
+    </div>
+    <p class="foot">من <bdi dir="ltr">Germanology</bdi> — تعلّم الألمانية بالعربية</p>
+  </section>
+
+  <section id="view-praepositionen" hidden>
+    <button type="button" class="back" id="back-home">→ كل الأدوات</button>
+    <div class="head">
+    <h1>حروف الجر الألمانية</h1>
+    <p dir="ltr">Dativ oder Akkusativ?</p>
+    <p class="sub">ابحث عن حرف الجر واعرف حالته ومعناه ومثالًا عليه.</p>
+  </div>
+
+  <input class="search" id="q" type="search" inputmode="search" autocomplete="off"
+         placeholder="ابحث: mit ، für … أو: مع ، بدون"
+         aria-label="ابحث عن حرف جر بالألمانية أو بالعربية">
+  <div class="chips" id="chips" role="group" aria-label="تصفية حسب الحالة"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+
+  <section class="ref" aria-labelledby="wechsel-h">
+    <h2 id="wechsel-h">قاعدة <bdi dir="ltr">Wechsel</bdi>: الاثنان معًا</h2>
+    <div class="rule">
+      <div class="box wo">
+        <div class="q">Wo? &rarr; Dativ</div>
+        <div>مكان ثابت، لا حركة. نسأل: أين؟</div>
+      </div>
+      <div class="box wohin">
+        <div class="q">Wohin? &rarr; Akkusativ</div>
+        <div>حركة نحو مكان. نسأل: إلى أين؟</div>
+      </div>
+    </div>
+    <p class="note">حروف <bdi dir="ltr">Wechsel</bdi> التسعة تأخذ الحالتين، والفرق هو الثبات أو الحركة.</p>
+  </section>
+
+  <section class="ref" aria-labelledby="artikel-h">
+    <h2 id="artikel-h">كيف تتغيّر الأداة؟</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">الأداة</th><th scope="col" class="dativ" dir="ltr">Dativ</th><th scope="col" class="akk" dir="ltr">Akkusativ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="de-cell">der</td><td class="de-cell"><span class="arrow">&rarr;</span> dem</td><td class="de-cell"><span class="arrow">&rarr;</span> den</td></tr>
+        <tr><td class="de-cell">die</td><td class="de-cell"><span class="arrow">&rarr;</span> der</td><td class="de-cell"><span class="arrow">&rarr;</span> die</td></tr>
+        <tr><td class="de-cell">das</td><td class="de-cell"><span class="arrow">&rarr;</span> dem</td><td class="de-cell"><span class="arrow">&rarr;</span> das</td></tr>
+        <tr><td class="de-cell">die <span class="arrow">(Plural)</span></td><td class="de-cell"><span class="arrow">&rarr;</span> den + n</td><td class="de-cell"><span class="arrow">&rarr;</span> die</td></tr>
+      </tbody>
+    </table>
+    <p class="note">في الجمع مع <bdi dir="ltr">Dativ</bdi> نضيف حرف <bdi dir="ltr">n</bdi> لآخر الاسم إن لم ينتهِ به أصلًا.</p>
+  </section>
+  </section>
+</main>
+<script>
+var DATA = [["aus", "Dativ", "من / من داخل", [["", "Ich komme aus Marokko.", "أنا من المغرب."]]], ["bei", "Dativ", "عند / لدى", [["", "Ich wohne bei meiner Familie.", "أسكن عند عائلتي."]]], ["mit", "Dativ", "مع / بواسطة", [["", "Ich fahre mit dem Bus.", "أسافر بالحافلة."]]], ["nach", "Dativ", "إلى / بعد", [["", "Nach der Arbeit gehe ich nach Hause.", "بعد العمل أذهب إلى البيت."]]], ["seit", "Dativ", "منذ", [["", "Ich lerne seit einem Jahr Deutsch.", "أتعلّم الألمانية منذ سنة."]]], ["von", "Dativ", "من / عن", [["", "Das Geschenk ist von meiner Mutter.", "الهدية من أمي."]]], ["zu", "Dativ", "إلى / عند", [["", "Ich gehe zum Arzt.", "أذهب إلى الطبيب."]]], ["gegenüber", "Dativ", "مقابل", [["", "Die Apotheke ist gegenüber dem Bahnhof.", "الصيدلية مقابل المحطة."]]], ["außer", "Dativ", "ما عدا / سوى", [["", "Außer mir war niemand da.", "لم يكن أحد هناك سواي."]]], ["ab", "Dativ", "ابتداءً من", [["", "Ab morgen arbeite ich hier.", "ابتداءً من الغد أعمل هنا."]]], ["bis", "Akkusativ", "حتى", [["", "Wir arbeiten bis 17 Uhr.", "نعمل حتى الساعة 17."]]], ["durch", "Akkusativ", "عبر / من خلال", [["", "Wir gehen durch den Park.", "نمشي عبر الحديقة."]]], ["entlang", "Akkusativ", "على طول (يأتي بعد الاسم)", [["", "Wir laufen die Straße entlang.", "نمشي على طول الشارع."]]], ["für", "Akkusativ", "لـ / من أجل", [["", "Das Geschenk ist für dich.", "الهدية لك."]]], ["gegen", "Akkusativ", "ضد / نحو", [["", "Das Medikament ist gegen Schmerzen.", "الدواء ضد الألم."]]], ["ohne", "Akkusativ", "بدون", [["", "Ich trinke Kaffee ohne Zucker.", "أشرب القهوة بدون سكر."]]], ["um", "Akkusativ", "حول / في الساعة", [["", "Der Unterricht beginnt um 9 Uhr.", "يبدأ الدرس في الساعة 9."]]], ["an", "Wechsel", "على / عند (سطح عمودي)", [["Wo? → Dativ", "Das Bild hängt an der Wand.", "الصورة معلّقة على الحائط."], ["Wohin? → Akkusativ", "Ich hänge das Bild an die Wand.", "أعلّق الصورة على الحائط."]]], ["auf", "Wechsel", "على (سطح)", [["Wo? → Dativ", "Das Buch liegt auf dem Tisch.", "الكتاب على الطاولة."], ["Wohin? → Akkusativ", "Ich lege das Buch auf den Tisch.", "أضع الكتاب على الطاولة."]]], ["hinter", "Wechsel", "خلف", [["Wo? → Dativ", "Der Garten ist hinter dem Haus.", "الحديقة خلف البيت."], ["Wohin? → Akkusativ", "Wir gehen hinter das Haus.", "نذهب إلى خلف البيت."]]], ["in", "Wechsel", "في / داخل", [["Wo? → Dativ", "Ich bin in der Schule.", "أنا في المدرسة."], ["Wohin? → Akkusativ", "Ich gehe in die Schule.", "أذهب إلى المدرسة."]]], ["neben", "Wechsel", "بجانب", [["Wo? → Dativ", "Er sitzt neben mir.", "هو جالس بجانبي."], ["Wohin? → Akkusativ", "Er setzt sich neben mich.", "هو يجلس بجانبي."]]], ["über", "Wechsel", "فوق / عن", [["Wo? → Dativ", "Die Lampe hängt über dem Tisch.", "المصباح معلّق فوق الطاولة."], ["Wohin? → Akkusativ", "Ich hänge die Lampe über den Tisch.", "أعلّق المصباح فوق الطاولة."]]], ["unter", "Wechsel", "تحت", [["Wo? → Dativ", "Die Katze liegt unter dem Bett.", "القطة تحت السرير."], ["Wohin? → Akkusativ", "Die Katze läuft unter das Bett.", "القطة تجري إلى تحت السرير."]]], ["vor", "Wechsel", "أمام / قبل", [["Wo? → Dativ", "Das Auto steht vor dem Haus.", "السيارة أمام البيت."], ["Wohin? → Akkusativ", "Ich stelle das Auto vor das Haus.", "أوقف السيارة أمام البيت."]]], ["zwischen", "Wechsel", "بين", [["Wo? → Dativ", "Das Bett steht zwischen den Fenstern.", "السرير بين النافذتين."], ["Wohin? → Akkusativ", "Ich stelle das Bett zwischen die Fenster.", "أضع السرير بين النافذتين."]]], ["wegen", "Genitiv", "بسبب", [["", "Wegen des Regens bleiben wir zu Hause.", "بسبب المطر نبقى في البيت."]]], ["trotz", "Genitiv", "رغم", [["", "Trotz des Wetters gehen wir spazieren.", "رغم الطقس نخرج للتنزّه."]]], ["während", "Genitiv", "أثناء / خلال", [["", "Während des Unterrichts ist das Handy aus.", "أثناء الدرس يكون الهاتف مغلقًا."]]], ["statt", "Genitiv", "بدلًا من", [["", "Statt eines Autos kauft er ein Fahrrad.", "بدلًا من سيارة يشتري دراجة."]]], ["innerhalb", "Genitiv", "داخل / في غضون", [["", "Innerhalb einer Woche bekommst du eine Antwort.", "في غضون أسبوع ستحصل على جواب."]]], ["außerhalb", "Genitiv", "خارج", [["", "Er wohnt außerhalb der Stadt.", "يسكن خارج المدينة."]]], ["aufgrund", "Genitiv", "بسبب / بناءً على", [["", "Aufgrund der Krankheit bleibt er zu Hause.", "بسبب المرض يبقى في البيت."]]]];
+var FILTERS = [
+  ["Alle", "الكل", ""],
+  ["Dativ", "Dativ", "var(--dativ)"],
+  ["Akkusativ", "Akkusativ", "var(--akk)"],
+  ["Wechsel", "Wechsel الاثنان", "var(--wechsel)"],
+  ["Genitiv", "Genitiv", "var(--genitiv)"]
+];
+var filter = "Alle";
+var chipsEl = document.getElementById("chips");
+var gridEl = document.getElementById("grid");
+var countEl = document.getElementById("count");
+var qEl = document.getElementById("q");
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss")
+    .replace(/[ً-ٰٟ]/g,"")
+    .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+    .trim();
+}
+function countFor(f){
+  if (f === "Alle") return DATA.length;
+  return DATA.filter(function(d){ return d[1] === f; }).length;
+}
+function renderChips(){
+  chipsEl.innerHTML = FILTERS.map(function(f){
+    var dot = f[2] ? '<span class="dot" style="background:' + f[2] + '"></span>' : "";
+    return '<button type="button" class="chip' + (filter === f[0] ? " on" : "") +
+      '" data-f="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' +
+      dot + esc(f[1]) + '<span class="n">' + countFor(f[0]) + "</span></button>";
+  }).join("");
+  var btns = chipsEl.querySelectorAll("button");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      filter = this.getAttribute("data-f");
+      render();
+    });
+  }
+}
+function render(){
+  renderChips();
+  var needle = norm(qEl.value);
+  var rows = DATA.filter(function(d){
+    if (filter !== "Alle" && d[1] !== filter) return false;
+    if (!needle) return true;
+    return norm(d[0]).indexOf(needle) !== -1 || norm(d[2]).indexOf(needle) !== -1;
+  });
+  countEl.textContent = rows.length === 1 ? "حرف جر واحد" : rows.length + " حرف جر";
+  if (!rows.length){
+    gridEl.innerHTML = '<div class="none">لا توجد نتيجة. جرّب كلمة أخرى أو اختر «الكل».</div>';
+    return;
+  }
+  gridEl.innerHTML = rows.map(function(d){
+    var exs = d[3].map(function(e){
+      return '<div class="ex">' +
+        (e[0] ? '<div class="lab">' + esc(e[0]) + "</div>" : "") +
+        '<div class="de">' + esc(e[1]) + '</div>' +
+        '<div class="ar">' + esc(e[2]) + "</div></div>";
+    }).join("");
+    return '<article class="card ' + d[1] + '">' +
+      '<div class="top"><span class="prep">' + esc(d[0]) + '</span>' +
+      '<span class="badge">' + esc(d[1]) + "</span></div>" +
+      '<div class="mean">' + esc(d[2]) + "</div>" + exs + "</article>";
+  }).join("");
+}
+qEl.addEventListener("input", render);
+render();
+// ---- Germanology hub navigation + Telegram Mini App bridge ----
+var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+var homeView = document.getElementById("view-home");
+var prepView = document.getElementById("view-praepositionen");
+
+function showTool(name){
+  var inTool = name === "praepositionen";
+  homeView.hidden = inTool;
+  prepView.hidden = !inTool;
+  window.scrollTo(0, 0);
+  if (tg && tg.BackButton){
+    if (inTool) tg.BackButton.show(); else tg.BackButton.hide();
+  }
+  if (tg && tg.HapticFeedback){
+    try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {}
+  }
+}
+document.getElementById("open-praepositionen").addEventListener("click", function(){ showTool("praepositionen"); });
+document.getElementById("back-home").addEventListener("click", function(){ showTool("home"); });
+
+if (tg){
+  try {
+    tg.ready();
+    tg.expand();
+    if (tg.BackButton){
+      tg.BackButton.onClick(function(){ showTool("home"); });
+    }
+    var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (user && user.first_name){
+      document.getElementById("hello").textContent =
+        "مرحبًا " + user.first_name + "! أدوات بسيطة وسريعة لتعلّم الألمانية، بالعربية.";
+    }
+    // Deep link: t.me/<bot>/<app>?startapp=praepositionen opens the tool directly.
+    var startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+    if (startParam === "praepositionen") showTool("praepositionen");
+  } catch (e) { /* opened outside Telegram: plain web fallback stays usable */ }
+}
+</script>
+</body>
+</html>
