@@ -241,6 +241,14 @@
         </span>
         <span class="pill">الآن</span>
       </button>
+      <button type="button" class="tool" id="open-premium">
+        <span class="ic" style="background:#fff3c4;color:#b8860b"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>
+        <span class="tx">
+          <span class="tt">النسخة المدفوعة</span><br>
+          <span class="ts">الكتاب وحزم الامتحانات والمراجعة الذكية</span>
+        </span>
+        <span class="pill soon">قريبًا</span>
+      </button>
     </div>
     <p class="foot">من <bdi dir="ltr">Germanology</bdi> — تعلّم الألمانية بالعربية</p>
   </section>
@@ -335,6 +343,24 @@
     </div>
     <div id="ddd-box" style="margin-top:14px"></div>
   </section>
+
+  <section id="view-premium" hidden>
+    <button type="button" class="back" id="back-home-5">→ كل الأدوات</button>
+    <div class="head">
+      <h1>⭐ النسخة المدفوعة</h1>
+      <p class="sub">قيد التحضير — الأدوات المجانية تبقى مجانية كما هي.</p>
+    </div>
+    <div class="ddd-card" style="margin-top:14px">
+      <p style="font-weight:900;font-size:18px;margin:4px 0 10px">ماذا ستضم؟</p>
+      <p>📖 كتاب «خطأ شائع في الألمانية» — 50 درسًا داخل التطبيق</p>
+      <p>🎯 حزم امتحانات A1 / A2 / B1 مع تصحيح وشرح</p>
+      <p>🧠 مراجعة ذكية: كلماتك الخاطئة تعود إليك بجدولة</p>
+      <p>📈 إحصائيات تقدمك: سلسلة الأيام وأضعف مواضيعك</p>
+      <p style="color:#5b6b7c">الدفع سيكون بنجوم تلغرام Stars عند الإطلاق.</p>
+      <button type="button" class="ddd-next" id="premium-interest">يهمني ⭐</button>
+      <p id="premium-thanks" style="text-align:center;font-weight:800" hidden>شكرًا! سنعلمك عند الإطلاق 🎉</p>
+    </div>
+  </section>
 </main>
 <script>
 var DATA = [["aus", "Dativ", "من / من داخل", [["", "Ich komme aus Marokko.", "أنا من المغرب."]]], ["bei", "Dativ", "عند / لدى", [["", "Ich wohne bei meiner Familie.", "أسكن عند عائلتي."]]], ["mit", "Dativ", "مع / بواسطة", [["", "Ich fahre mit dem Bus.", "أسافر بالحافلة."]]], ["nach", "Dativ", "إلى / بعد", [["", "Nach der Arbeit gehe ich nach Hause.", "بعد العمل أذهب إلى البيت."]]], ["seit", "Dativ", "منذ", [["", "Ich lerne seit einem Jahr Deutsch.", "أتعلّم الألمانية منذ سنة."]]], ["von", "Dativ", "من / عن", [["", "Das Geschenk ist von meiner Mutter.", "الهدية من أمي."]]], ["zu", "Dativ", "إلى / عند", [["", "Ich gehe zum Arzt.", "أذهب إلى الطبيب."]]], ["gegenüber", "Dativ", "مقابل", [["", "Die Apotheke ist gegenüber dem Bahnhof.", "الصيدلية مقابل المحطة."]]], ["außer", "Dativ", "ما عدا / سوى", [["", "Außer mir war niemand da.", "لم يكن أحد هناك سواي."]]], ["ab", "Dativ", "ابتداءً من", [["", "Ab morgen arbeite ich hier.", "ابتداءً من الغد أعمل هنا."]]], ["bis", "Akkusativ", "حتى", [["", "Wir arbeiten bis 17 Uhr.", "نعمل حتى الساعة 17."]]], ["durch", "Akkusativ", "عبر / من خلال", [["", "Wir gehen durch den Park.", "نمشي عبر الحديقة."]]], ["entlang", "Akkusativ", "على طول (يأتي بعد الاسم)", [["", "Wir laufen die Straße entlang.", "نمشي على طول الشارع."]]], ["für", "Akkusativ", "لـ / من أجل", [["", "Das Geschenk ist für dich.", "الهدية لك."]]], ["gegen", "Akkusativ", "ضد / نحو", [["", "Das Medikament ist gegen Schmerzen.", "الدواء ضد الألم."]]], ["ohne", "Akkusativ", "بدون", [["", "Ich trinke Kaffee ohne Zucker.", "أشرب القهوة بدون سكر."]]], ["um", "Akkusativ", "حول / في الساعة", [["", "Der Unterricht beginnt um 9 Uhr.", "يبدأ الدرس في الساعة 9."]]], ["an", "Wechsel", "على / عند (سطح عمودي)", [["Wo? → Dativ", "Das Bild hängt an der Wand.", "الصورة معلّقة على الحائط."], ["Wohin? → Akkusativ", "Ich hänge das Bild an die Wand.", "أعلّق الصورة على الحائط."]]], ["auf", "Wechsel", "على (سطح)", [["Wo? → Dativ", "Das Buch liegt auf dem Tisch.", "الكتاب على الطاولة."], ["Wohin? → Akkusativ", "Ich lege das Buch auf den Tisch.", "أضع الكتاب على الطاولة."]]], ["hinter", "Wechsel", "خلف", [["Wo? → Dativ", "Der Garten ist hinter dem Haus.", "الحديقة خلف البيت."], ["Wohin? → Akkusativ", "Wir gehen hinter das Haus.", "نذهب إلى خلف البيت."]]], ["in", "Wechsel", "في / داخل", [["Wo? → Dativ", "Ich bin in der Schule.", "أنا في المدرسة."], ["Wohin? → Akkusativ", "Ich gehe in die Schule.", "أذهب إلى المدرسة."]]], ["neben", "Wechsel", "بجانب", [["Wo? → Dativ", "Er sitzt neben mir.", "هو جالس بجانبي."], ["Wohin? → Akkusativ", "Er setzt sich neben mich.", "هو يجلس بجانبي."]]], ["über", "Wechsel", "فوق / عن", [["Wo? → Dativ", "Die Lampe hängt über dem Tisch.", "المصباح معلّق فوق الطاولة."], ["Wohin? → Akkusativ", "Ich hänge die Lampe über den Tisch.", "أعلّق المصباح فوق الطاولة."]]], ["unter", "Wechsel", "تحت", [["Wo? → Dativ", "Die Katze liegt unter dem Bett.", "القطة تحت السرير."], ["Wohin? → Akkusativ", "Die Katze läuft unter das Bett.", "القطة تجري إلى تحت السرير."]]], ["vor", "Wechsel", "أمام / قبل", [["Wo? → Dativ", "Das Auto steht vor dem Haus.", "السيارة أمام البيت."], ["Wohin? → Akkusativ", "Ich stelle das Auto vor das Haus.", "أوقف السيارة أمام البيت."]]], ["zwischen", "Wechsel", "بين", [["Wo? → Dativ", "Das Bett steht zwischen den Fenstern.", "السرير بين النافذتين."], ["Wohin? → Akkusativ", "Ich stelle das Bett zwischen die Fenster.", "أضع السرير بين النافذتين."]]], ["wegen", "Genitiv", "بسبب", [["", "Wegen des Regens bleiben wir zu Hause.", "بسبب المطر نبقى في البيت."]]], ["trotz", "Genitiv", "رغم", [["", "Trotz des Wetters gehen wir spazieren.", "رغم الطقس نخرج للتنزّه."]]], ["während", "Genitiv", "أثناء / خلال", [["", "Während des Unterrichts ist das Handy aus.", "أثناء الدرس يكون الهاتف مغلقًا."]]], ["statt", "Genitiv", "بدلًا من", [["", "Statt eines Autos kauft er ein Fahrrad.", "بدلًا من سيارة يشتري دراجة."]]], ["innerhalb", "Genitiv", "داخل / في غضون", [["", "Innerhalb einer Woche bekommst du eine Antwort.", "في غضون أسبوع ستحصل على جواب."]]], ["außerhalb", "Genitiv", "خارج", [["", "Er wohnt außerhalb der Stadt.", "يسكن خارج المدينة."]]], ["aufgrund", "Genitiv", "بسبب / بناءً على", [["", "Aufgrund der Krankheit bleibt er zu Hause.", "بسبب المرض يبقى في البيت."]]]];
@@ -415,6 +441,7 @@ var prepView = document.getElementById("view-praepositionen");
 var verbView = document.getElementById("view-verben");
 var quizView = document.getElementById("view-quiz");
 var dddView = document.getElementById("view-derdiedas");
+var premiumView = document.getElementById("view-premium");
 
 function showTool(name){
   var inTool = name !== "home";
@@ -423,6 +450,7 @@ function showTool(name){
   verbView.hidden = name !== "verben";
   quizView.hidden = name !== "quiz";
   dddView.hidden = name !== "derdiedas";
+  premiumView.hidden = name !== "premium";
   window.scrollTo(0, 0);
   if (tg && tg.BackButton){
     if (inTool) tg.BackButton.show(); else tg.BackButton.hide();
@@ -439,6 +467,12 @@ document.getElementById("open-quiz").addEventListener("click", function(){ showT
 document.getElementById("back-home-3").addEventListener("click", function(){ showTool("home"); });
 document.getElementById("open-derdiedas").addEventListener("click", function(){ showTool("derdiedas"); });
 document.getElementById("back-home-4").addEventListener("click", function(){ showTool("home"); });
+document.getElementById("open-premium").addEventListener("click", function(){ showTool("premium"); });
+document.getElementById("back-home-5").addEventListener("click", function(){ showTool("home"); });
+document.getElementById("premium-interest").addEventListener("click", function(){
+  try { localStorage.setItem("germanology-premium-interest", "1"); } catch(e){}
+  document.getElementById("premium-thanks").hidden = false;
+});
 
 if (tg){
   try {
@@ -454,7 +488,7 @@ if (tg){
     }
     // Deep link: t.me/<bot>/<app>?startapp=praepositionen opens the tool directly.
     var startParam = tg.initDataUnsafe && tg.initDataUnsafe.start_param;
-    if (startParam === "praepositionen" || startParam === "verben" || startParam === "quiz" || startParam === "derdiedas") showTool(startParam);
+    if (startParam === "praepositionen" || startParam === "verben" || startParam === "quiz" || startParam === "derdiedas" || startParam === "premium") showTool(startParam);
   } catch (e) { /* opened outside Telegram: plain web fallback stays usable */ }
 }
 (function(){
