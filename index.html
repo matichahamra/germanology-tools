@@ -460,10 +460,7 @@ document.getElementById("open-derdiedas").addEventListener("click", function(){ 
 document.getElementById("back-home-4").addEventListener("click", function(){ showTool("home"); });
 document.getElementById("open-premium").addEventListener("click", function(){ showTool("premium"); });
 document.getElementById("back-home-5").addEventListener("click", function(){ showTool("home"); });
-document.getElementById("premium-interest").addEventListener("click", function(){
-  try { localStorage.setItem("germanology-premium-interest", "1"); } catch(e){}
-  document.getElementById("premium-thanks").hidden = false;
-});
+
 
 if (tg){
   try {
